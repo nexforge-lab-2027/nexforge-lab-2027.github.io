@@ -1,389 +1,138 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NexForge Labs — Unreal Engine 5.8 C++ Plugins</title>
-  <link rel="icon" type="image/png" href="logo.png" />
-  <style>
-    :root {
-      --bg-dark: #0a0d12;
-      --bg-panel: #11161f;
-      --bg-card: #161d29;
-      --border-subtle: #243044;
-      --accent-blue: #00a8ff;
-      --accent-cyan: #00e5ff;
-      --text-main: #e6edf5;
-      --text-muted: #94a3b8;
-      --badge-bg: rgba(0, 168, 255, 0.14);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      line-height: 1.6;
-      scroll-behavior: smooth;
-    }
-
-    body[data-lang="en"] .es { display: none !important; }
-    body[data-lang="es"] .en { display: none !important; }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: rgba(10, 13, 18, 0.95);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 0.85rem 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      text-decoration: none;
-      color: var(--text-main);
-      font-weight: 700;
-      font-size: 1.2rem;
-      letter-spacing: 0.5px;
-    }
-
-    .brand img {
-      height: 44px;
-      width: auto;
-      object-fit: contain;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-    }
-
-    nav a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.95rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    nav a:hover { color: var(--accent-cyan); }
-
-    .lang-switch {
-      display: flex;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 6px;
-      overflow: hidden;
-    }
-
-    .lang-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      padding: 0.35rem 0.75rem;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .lang-btn.active {
-      background: var(--accent-blue);
-      color: #fff;
-    }
-
-    .hero {
-      text-align: center;
-      padding: 4.5rem 5% 3.5rem;
-      background: radial-gradient(circle at top center, rgba(0, 168, 255, 0.16), transparent 65%);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .hero-logo {
-      max-width: 380px;
-      width: 90%;
-      height: auto;
-      margin: 0 auto 1.4rem;
-      display: block;
-      filter: drop-shadow(0 0 22px rgba(0, 168, 255, 0.4));
-    }
-
-    .ue-pill {
-      display: inline-block;
-      background: var(--badge-bg);
-      color: var(--accent-cyan);
-      border: 1px solid rgba(0, 229, 255, 0.35);
-      padding: 0.3rem 0.95rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 1rem;
-      letter-spacing: 0.5px;
-    }
-
-    .hero h1 {
-      font-size: 2.3rem;
-      margin-bottom: 0.8rem;
-      font-weight: 800;
-    }
-
-    .hero p {
-      max-width: 720px;
-      margin: 0 auto 1.8rem;
-      color: var(--text-muted);
-      font-size: 1.08rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 0.75rem 1.4rem;
-      border-radius: 6px;
-      font-weight: 600;
-      text-decoration: none;
-      font-size: 0.95rem;
-      transition: all 0.2s;
-      cursor: pointer;
-      border: 1px solid transparent;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent-blue), #0077cc);
-      color: #fff;
-      border-color: var(--accent-cyan);
-    }
-
-    .btn-primary:hover { filter: brightness(1.12); transform: translateY(-1px); }
-
-    .btn-secondary {
-      background: var(--bg-card);
-      color: var(--text-main);
-      border-color: var(--border-subtle);
-    }
-
-    .btn-secondary:hover { border-color: var(--accent-blue); color: var(--accent-cyan); }
-
-    section {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 4rem 5%;
-    }
-
-    .section-header {
-      margin-bottom: 2.2rem;
-      border-left: 4px solid var(--accent-blue);
-      padding-left: 1rem;
-    }
-
-    .section-header h2 { font-size: 1.85rem; margin-bottom: 0.3rem; }
-    .section-header p { color: var(--text-muted); }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 1.6rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-
-    .card:hover { border-color: var(--accent-blue); transform: translateY(-3px); }
-
-    .card-tag {
-      font-size: 0.78rem;
-      color: var(--accent-cyan);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      margin-bottom: 0.4rem;
-    }
-
-    .card h3 { font-size: 1.3rem; margin-bottom: 0.6rem; }
-    .card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.2rem; }
-
-    .card ul {
-      list-style: none;
-      margin-bottom: 1.5rem;
-      font-size: 0.9rem;
-      color: #cbd5e1;
-    }
-
-    .card ul li {
-      padding: 0.25rem 0 0.25rem 1.2rem;
-      position: relative;
-    }
-
-    .card ul li::before {
-      content: "▸";
-      color: var(--accent-blue);
-      position: absolute;
-      left: 0;
-    }
-
-    .doc-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .doc-tab {
-      background: var(--bg-panel);
-      color: var(--text-muted);
-      border: 1px solid var(--border-subtle);
-      padding: 0.65rem 1.1rem;
-      border-radius: 6px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-
-    .doc-tab:hover { border-color: var(--accent-blue); color: var(--text-main); }
-    .doc-tab.active { background: var(--accent-blue); color: #fff; border-color: var(--accent-cyan); }
-
-    .doc-panel {
-      display: none;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 2rem;
-    }
-
-    .doc-panel.active { display: block; }
-    .doc-panel h3 { font-size: 1.55rem; color: var(--accent-cyan); margin-bottom: 0.4rem; }
-
-    .doc-meta {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-bottom: 1.5rem;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .doc-panel h4 { font-size: 1.15rem; color: #fff; margin: 1.6rem 0 0.6rem; }
-    .doc-panel p, .doc-panel li { color: #cbd5e1; font-size: 0.95rem; margin-bottom: 0.5rem; }
-    .doc-panel ol, .doc-panel ul { padding-left: 1.4rem; margin-bottom: 1rem; }
-
-    code {
-      background: #070a0e;
-      color: var(--accent-cyan);
-      padding: 0.15rem 0.4rem;
-      border-radius: 4px;
-      font-family: Consolas, monospace;
-      font-size: 0.88rem;
-      border: 1px solid #1e293b;
-    }
-
-    pre {
-      background: #070a0e;
-      border: 1px solid var(--border-subtle);
-      border-left: 3px solid var(--accent-blue);
-      padding: 1rem;
-      border-radius: 6px;
-      overflow-x: auto;
-      font-family: Consolas, monospace;
-      font-size: 0.88rem;
-      color: #e2e8f0;
-      margin: 0.8rem 0 1.2rem;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 1rem 0 1.5rem;
-      font-size: 0.9rem;
-    }
-
-    th, td {
-      border: 1px solid var(--border-subtle);
-      padding: 0.65rem 0.8rem;
-      text-align: left;
-    }
-
-    th { background: #1a2332; color: var(--accent-cyan); font-weight: 600; }
-
-    .callout {
-      background: rgba(0, 168, 255, 0.08);
-      border: 1px solid rgba(0, 168, 255, 0.35);
-      border-left: 4px solid var(--accent-cyan);
-      padding: 1rem 1.2rem;
-      border-radius: 6px;
-      margin: 1rem 0;
-    }
-
-    .support-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 2rem;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 2rem;
-    }
-
-    footer {
-      border-top: 1px solid var(--border-subtle);
-      background: #07090d;
-      padding: 2.5rem 5%;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-
-    .footer-logo {
-      height: 52px;
-      width: auto;
-      margin-bottom: 0.8rem;
-    }
-
-    footer a { color: var(--accent-cyan); text-decoration: none; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexForge Labs — Unreal Engine 5.8 C++ Plugins</title>
+<link rel="icon" type="image/png" href="logo.png">
+<style>
+  :root {
+    --bg: #0a0d12;
+    --panel: #11161f;
+    --card: #161d29;
+    --border: #243044;
+    --blue: #00a8ff;
+    --cyan: #00e5ff;
+    --text: #e6edf5;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  body[data-lang="en"] .es { display: none; }
+  body[data-lang="es"] .en { display: none; }
+  header { position: sticky; top: 0; z-index: 99; background: rgba(10,13,18,0.95); border-bottom: 1px solid var(--border); padding: 14px 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 1.2rem; }
+  .brand img { height: 42px; width: auto; }
+  nav { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  nav a { color: var(--muted); text-decoration: none; font-weight: 500; }
+  nav a:hover { color: var(--cyan); }
+  .lang-box { display: flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .lang-btn { background: var(--card); color: var(--muted); border: none; padding: 6px 14px; font-weight: 700; cursor: pointer; }
+  .lang-btn.active { background: var(--blue); color: #fff; }
+  .hero { text-align: center; padding: 60px 5% 50px; background: radial-gradient(circle at top, rgba(0,168,255,0.18), transparent 65%); border-bottom: 1px solid var(--border); }
+  .hero img { max-width: 360px; width: 85%; margin: 0 auto 20px; display: block; filter: drop-shadow(0 0 20px rgba(0,168,255,0.45)); }
+  .pill { display: inline-block; background: rgba(0,168,255,0.15); color: var(--cyan); border: 1px solid rgba(0,229,255,0.4); padding: 4px 14px; border-radius: 99px; font-size: 0.85rem; font-weight: 600; margin-bottom: 14px; }
+  .hero h1 { font-size: 2.2rem; margin-bottom: 12px; }
+  .hero p { max-width: 700px; margin: 0 auto 24px; color: var(--muted); }
+  .actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 11px 22px; border-radius: 6px; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 0.95rem; }
+  .btn-primary { background: linear-gradient(135deg, var(--blue), #0077cc); border-color: var(--cyan); color: #fff; }
+  .btn:hover { border-color: var(--cyan); }
+  section { max-width: 1150px; margin: 0 auto; padding: 55px 5%; }
+  .sec-title { border-left: 4px solid var(--blue); padding-left: 14px; margin-bottom: 28px; }
+  .sec-title h2 { font-size: 1.75rem; }
+  .sec-title p { color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
+  .tag { font-size: 0.78rem; color: var(--cyan); font-weight: 700; text-transform: uppercase; margin-bottom: 6px; }
+  .card h3 { font-size: 1.25rem; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
+  .card ul { list-style: none; margin-bottom: 18px; font-size: 0.88rem; color: #cbd5e1; }
+  .card li { padding: 3px 0 3px 16px; position: relative; }
+  .card li::before { content: ">"; color: var(--blue); position: absolute; left: 0; font-weight: bold; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .tab { background: var(--panel); color: var(--muted); border: 1px solid var(--border); padding: 10px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; }
+  .tab.active { background: var(--blue); color: #fff; border-color: var(--cyan); }
+  .doc { display: none; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 26px; }
+  .doc.active { display: block; }
+  .doc h3 { color: var(--cyan); font-size: 1.45rem; margin-bottom: 6px; }
+  .meta { color: var(--muted); font-size: 0.85rem; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--border); }
+  .doc h4 { color: #fff; margin: 18px 0 8px; font-size: 1.1rem; }
+  .doc p, .doc li { color: #cbd5e1; font-size: 0.94rem; margin-bottom: 6px; }
+  .doc ol, .doc ul { padding-left: 20px; margin-bottom: 14px; }
+  code { background: #070a0e; color: var(--cyan); padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 0.86rem; }
+  pre { background: #070a0e; border: 1px solid var(--border); border-left: 3px solid var(--blue); padding: 12px; border-radius: 6px; overflow-x: auto; font-family: Consolas, monospace; font-size: 0.86rem; margin: 10px 0 16px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 0.88rem; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+  th { background: #1a2332; color: var(--cyan); }
+  .note { background: rgba(0,168,255,0.1); border-left: 4px solid var(--cyan); padding: 12px 16px; border-radius: 6px; margin: 12px 0; }
+  .support-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 24px; }
+  footer { border-top: 1px solid var(--border); background: #07090d; padding: 30px 5%; text-align: center; color: var(--muted); font-size: 0.88rem; }
+  footer img { height: 48px; margin-bottom: 10px; }
+  footer a { color: var(--cyan); text-decoration: none; }
+</style>
 </head>
 <body data-lang="en">
 
-  <header>
-    <a href="#" class="brand">
-      <img src="logo.png" alt="NexForge Labs Logo" />
-      <span>NEXFORGE LABS</span>
-    </a>
-    <nav>
-      <a href="#plugins"><span class="en">Plugins</span><span class="es">Plugins</span></a>
-      <a href="#docs"><span class="en">Documentation</span><span class="es">Documentación</span></a>
-      <a href="#support"><span class="en">Support &amp; Legal</span><span class="es">Soporte y Legal</span></a>
-      <div class="lang-switch">
-        <button type="button" class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
-        <button type="button" class="lang-btn" id="btn-es" onclick="setLang('es')">ES</button>
-      </div>
-    </nav>
-  </header>
+<header>
+  <a href="#" class="brand">
+    <img src="logo.png" alt="NexForge Labs">
+    <span>NEXFORGE LABS</span>
+  </a>
+  <nav>
+    <a href="#plugins"><span class="en">Plugins</span><span class="es">Plugins</span></a>
+    <a href="#docs"><span class="en">Documentation</span><span class="es">Documentacion</span></a>
+    <a href="#support"><span class="en">Support</span><span class="es">Soporte</span></a>
+    <div class="lang-box">
+      <button type="button" class="lang-btn active" id="btn-en" onclick="changeLang('en')">EN</button>
+      <button type="button" class="lang-btn" id="btn-es" onclick="changeLang('es')">ES</button>
+    </div>
+  </nav>
+</header>
 
-  <div class="hero">
-    <img src="logo.png" alt="NexForge Labs" class="hero-logo" />
-    <div class="ue-pill">UNREAL ENGINE 5.8+ &nbsp;•&nbsp; C++ &amp; COMMONUI ARCHITECTURE</div>
-    <h1>
-      <span class="en">Production-Ready Modular Systems for Unreal Engine</span>
+<div class="hero">
+  <img src="logo.png" alt="NexForge Labs Logo">
+  <div class="pill">UNREAL ENGINE 5.8+ &bull; C++ &amp; COMMONUI ARCHITECTURE</div>
+  <h1>
+    <span class="en">Production-Ready Modular Systems for Unreal Engine</span>
+    <span class="es">Sistemas Modulares Listos para Produccion en Unreal Engine</span>
+  </h1>
+  <p>
+    <span class="en">Self-contained, zero-bloat C++ and Blueprint plugins engineered by NexForge Labs for commercial projects on Fab.</span>
+    <span class="es">Plugins autocontenidos en C++ y Blueprint desarrollados por NexForge Labs para proyectos comerciales en Fab.</span>
+  </p>
+  <div class="actions">
+    <a href="#plugins" class="btn btn-primary"><span class="en">Explore Plugin Suite</span><span class="es">Explorar Catalogo</span></a>
+    <a href="#docs" class="btn"><span class="en">Read Technical Manuals</span><span class="es">Leer Manuales Tecnicos</span></a>
+  </div>
+</div>
+
+<section id="plugins">
+  <div class="sec-title">
+    <h2><span class="en">Official Plugin Suite (UE 5.8)</span><span class="es">Suite Oficial de Plugins (UE 5.8)</span></h2>
+    <p><span class="en">Modular C++ plugins with Data Asset customization and Win64 packaging support.</span><span class="es">Plugins modulares en C++ personalizables por Data Assets y listos para Win64.</span></p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div>
+        <div class="tag">C++ &bull; CommonUI &bull; CinematicCamera</div>
+        <h3>NexForge Dialogue System</h3>
+        <p><span class="en">Branching sci-fi radial dialogue wheel with automated CineCamera cuts, StoryFlag gating, and MetaHuman LipSync hooks.</span><span class="es">Rueda radial ramificada con cortes automaticos de CineCamera, StoryFlags y puente LipSync para MetaHuman.</span></p>
+        <ul>
+          <li><span class="en">Paragon, Neutral, Renegade &amp; Investigate branches</span><span class="es">Ramas Diplomatico, Neutral, Renegado e Investigacion</span></li>
+          <li><span class="en">Automated Wide, Player &amp; NPC camera blending</span><span class="es">Mezcla automatica de camaras Wide, Jugador y NPC</span></li>
+          <li><span class="en">MetaHuman voice &amp; EmotionTag delegates</span><span class="es">Delegados de voz y emocion para MetaHuman</span></li>
+        </ul>
+      </div>
+      <button type="button" class="btn" onclick="showManual('dialogue')"><span class="en">View Manual &rarr;</span><span class="es">Ver Manual &rarr;</span></button>
+    </div>
+
+    <div class="card">
+      <div>
+        <div class="tag">C++ &bull; CommonUI &bull; 3D Camera Rig</div>
+        <h3>NexForge Dynamic Menu 3D</h3>
+        <p><span class="en">Modern 2D CommonUI main menu linked to smooth 3D CineCamera transitions, hover banners, and native graphics settings.</span><span class="es">Menu principal CommonUI vinculado a transiciones de camaras 3D, paneles dinamicos y ajustes graficos nativos.</span></p>
+        <ul>
+          <li><span class="en">Zero-code Data Asset branding (DA_NexForgeMenuTheme)</span><span class="es">Personalizacion desde DA_NexForgeMenuTheme</span></li>
+          <li><span class="en">Built-in GameUserSettings graphics &amp; FPS panel</span><span class="es">Panel grafico nativo (Window, Quality, VSync, FPS)</span></li>
+
