@@ -35,7 +35,7 @@
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(10, 13, 18, 0.94);
+      background: rgba(10, 13, 18, 0.95);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-subtle);
       padding: 0.85rem 5%;
@@ -161,12 +161,13 @@
       font-size: 0.95rem;
       transition: all 0.2s;
       cursor: pointer;
+      border: 1px solid transparent;
     }
 
     .btn-primary {
       background: linear-gradient(135deg, var(--accent-blue), #0077cc);
       color: #fff;
-      border: 1px solid var(--accent-cyan);
+      border-color: var(--accent-cyan);
     }
 
     .btn-primary:hover { filter: brightness(1.12); transform: translateY(-1px); }
@@ -174,10 +175,10 @@
     .btn-secondary {
       background: var(--bg-card);
       color: var(--text-main);
-      border: 1px solid var(--border-subtle);
+      border-color: var(--border-subtle);
     }
 
-    .btn-secondary:hover { border-color: var(--accent-blue); }
+    .btn-secondary:hover { border-color: var(--accent-blue); color: var(--accent-cyan); }
 
     section {
       max-width: 1180px;
@@ -373,19 +374,16 @@
     <nav>
       <a href="#plugins"><span class="en">Plugins</span><span class="es">Plugins</span></a>
       <a href="#docs"><span class="en">Documentation</span><span class="es">Documentación</span></a>
-      <a href="#support"><span class="en">Support & Legal</span><span class="es">Soporte y Legal</span></a>
+      <a href="#support"><span class="en">Support &amp; Legal</span><span class="es">Soporte y Legal</span></a>
       <div class="lang-switch">
-        <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
-        <button class="lang-btn" id="btn-es" onclick="setLang('es')">ES</button>
+        <button type="button" class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+        <button type="button" class="lang-btn" id="btn-es" onclick="setLang('es')">ES</button>
       </div>
     </nav>
   </header>
 
   <div class="hero">
     <img src="logo.png" alt="NexForge Labs" class="hero-logo" />
-    <div class="ue-pill">UNREAL ENGINE 5.8+ &nbsp;•&nbsp; C++ & COMMONUI ARCHITECTURE</div>
+    <div class="ue-pill">UNREAL ENGINE 5.8+ &nbsp;•&nbsp; C++ &amp; COMMONUI ARCHITECTURE</div>
     <h1>
       <span class="en">Production-Ready Modular Systems for Unreal Engine</span>
-      <span class="es">Sistemas Modulares Listos para Producción en Unreal Engine</span>
-    </h1>
-    <p>
