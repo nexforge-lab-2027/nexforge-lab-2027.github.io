@@ -1,139 +1,321 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NexForge Labs — Unreal Engine 5.8 Plugins</title>
-<link rel="icon" type="image/png" href="logo.png">
-<style>
-  body { font-family: 'Segoe UI', Arial, sans-serif; background: #0a0d12; color: #e6edf5; margin: 0; line-height: 1.6; }
-  header { position: sticky; top: 0; background: #0a0d12; border-bottom: 1px solid #243044; padding: 12px 5%; display: flex; justify-content: space-between; align-items: center; z-index: 10; }
-  .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: bold; font-size: 1.2rem; }
-  .brand img { height: 40px; }
-  nav a { color: #94a3b8; text-decoration: none; margin-left: 18px; font-weight: 600; }
-  nav a:hover { color: #00e5ff; }
-  .hero { text-align: center; padding: 50px 5%; border-bottom: 1px solid #243044; background: radial-gradient(circle at top, rgba(0,168,255,0.18), transparent 70%); }
-  .hero img { max-width: 340px; width: 85%; margin-bottom: 16px; }
-  .badge { display: inline-block; background: rgba(0,168,255,0.15); color: #00e5ff; border: 1px solid #00a8ff; padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: bold; }
-  .btn { display: inline-block; padding: 10px 20px; background: #00a8ff; color: #fff; text-decoration: none; border-radius: 6px; font-weight: bold; margin: 8px 6px; }
-  .btn-dark { background: #161d29; border: 1px solid #243044; }
-  section { max-width: 1100px; margin: 0 auto; padding: 45px 5%; border-bottom: 1px solid #1e293b; }
-  h2 { color: #00e5ff; border-left: 4px solid #00a8ff; padding-left: 12px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 20px; }
-  .card { background: #161d29; border: 1px solid #243044; border-radius: 8px; padding: 20px; }
-  .card h3 { margin-top: 0; color: #fff; }
-  .tag { color: #00e5ff; font-size: 0.8rem; font-weight: bold; }
-  .manual { background: #11161f; border: 1px solid #243044; border-radius: 8px; padding: 22px; margin-top: 22px; }
-  .manual h3 { color: #00e5ff; margin-top: 0; }
-  code { background: #070a0e; color: #00e5ff; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; }
-  footer { text-align: center; padding: 30px 5%; color: #94a3b8; font-size: 0.9rem; }
-  footer a { color: #00e5ff; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexForge Labs — Unreal Engine 5.8 Plugins &amp; Tools</title>
+  <style>
+    :root {
+      --bg-main: #0d0f12;
+      --bg-card: #121417;
+      --bg-elevated: #181b20;
+      --text-primary: #f2f4f8;
+      --text-secondary: #a8b0bd;
+      --accent: #f5820d;
+      --accent-hover: #ff962b;
+      --border: #252a32;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand img {
+      height: 44px;
+      width: auto;
+      border-radius: 6px;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-title span {
+      color: var(--accent);
+    }
+
+    .badge-ue {
+      background-color: rgba(245, 130, 13, 0.14);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.3rem 0.75rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .hero h1 {
+      font-size: 2.3rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+    }
+
+    .plugin-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .plugin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .plugin-header h2 {
+      font-size: 1.7rem;
+      color: var(--text-primary);
+    }
+
+    .status-tag {
+      background-color: #163020;
+      color: #4ade80;
+      border: 1px solid #22c55e;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+    }
+
+    .plugin-summary {
+      color: var(--text-secondary);
+      margin-bottom: 1.75rem;
+    }
+
+    .grid-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .feature-box {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.1rem;
+    }
+
+    .feature-box h3 {
+      color: var(--accent);
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .feature-box p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .docs-section {
+      border-top: 1px solid var(--border);
+      padding-top: 1.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .docs-section h3 {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+
+    .docs-block {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .docs-block h4 {
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+      font-size: 1.05rem;
+    }
+
+    .docs-block ul,
+    .docs-block ol {
+      padding-left: 1.35rem;
+      color: var(--text-secondary);
+    }
+
+    .docs-block li {
+      margin-bottom: 0.45rem;
+    }
+
+    code {
+      background-color: #090b0d;
+      color: #ffb86c;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.88rem;
+    }
+
+    footer {
+      background-color: var(--bg-card);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+  </style>
 </head>
 <body>
-
-<header>
-  <a href="#" class="brand"><img src="logo.png" alt="Logo">NEXFORGE LABS</a>
-  <nav>
-    <a href="#plugins">Plugins</a>
-    <a href="#docs">Documentation</a>
-    <a href="#support">Support &amp; Legal</a>
-  </nav>
-</header>
-
-<div class="hero">
-  <img src="logo.png" alt="NexForge Labs"><br>
-  <span class="badge">UNREAL ENGINE 5.8+ &bull; C++ &amp; COMMONUI PLUGINS</span>
-  <h1>Production-Ready Modular Systems for Unreal Engine</h1>
-  <p>Self-contained C++ and Blueprint plugins engineered for performance, Data Asset customization, and Win64 builds on Fab.</p>
-  <a href="#plugins" class="btn">Explore Plugins</a>
-  <a href="#docs" class="btn btn-dark">Technical Manuals</a>
-</div>
-
-<section id="plugins">
-  <h2>Official Plugin Suite (UE 5.8)</h2>
-  <div class="grid">
-    <div class="card">
-      <div class="tag">C++ &bull; CommonUI &bull; CinematicCamera</div>
-      <h3>NexForge Dialogue System</h3>
-      <p>Branching radial dialogue wheel with Paragon/Neutral/Renegade/Investigate tones, CineCamera cuts, StoryFlags, and MetaHuman LipSync delegates.</p>
-      <a href="#doc-dialogue" class="btn btn-dark">Read Guide &darr;</a>
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <img src="logo.png" alt="NexForge Labs Logo" />
+        <div class="brand-title">NEXFORGE <span>LABS</span></div>
+      </a>
+      <span class="badge-ue">Unreal Engine 5.8</span>
     </div>
-    <div class="card">
-      <div class="tag">C++ &bull; CommonUI &bull; 3D Camera Rig</div>
-      <h3>NexForge Dynamic Menu 3D</h3>
-      <p>Modern 2D CommonUI main menu linked to 3D CineCamera transitions, dynamic hover banners, Data Asset branding, and GameUserSettings options.</p>
-      <a href="#doc-menu" class="btn btn-dark">Read Guide &darr;</a>
-    </div>
-    <div class="card">
-      <div class="tag">C++ &bull; GameInstanceSubsystem</div>
-      <h3>NexForge Save System</h3>
-      <p>Asynchronous multi-slot save/load subsystem with instant master index metadata, autosaves, CustomStoryFlags, and customizable UMG UI.</p>
-      <a href="#doc-save" class="btn btn-dark">Read Guide &darr;</a>
-    </div>
-    <div class="card">
-      <div class="tag">C++ &bull; MoviePlayer &bull; Slate</div>
-      <h3>NexForge Loading Screen System</h3>
-      <p>Dedicated render-thread loading screen with looping H.264 MP4 videos, subtle image zoom, rotating tips, and smooth fade-out transitions.</p>
-      <a href="#doc-loading" class="btn btn-dark">Read Guide &darr;</a>
-    </div>
-    <div class="card">
-      <div class="tag">C++ &bull; MediaPlayer &bull; UMG</div>
-      <h3>NexForge Intro Sequence</h3>
-      <p>Modular startup video sequence player for studio logos and disclaimers with smooth fades, skip permissions, and auto menu transition.</p>
-      <a href="#doc-intro" class="btn btn-dark">Read Guide &darr;</a>
-    </div>
-  </div>
-</section>
+  </header>
 
-<section id="docs">
-  <h2>Technical Documentation &amp; Integration Guides</h2>
+  <main>
+    <section class="hero">
+      <h1>Production-Ready C++ Plugins for Unreal Engine</h1>
+      <p>Modular, DataAsset-driven systems built with clean C++ and CommonUI architecture for commercial Unreal Engine 5.8 projects.</p>
+    </section>
 
-  <div class="manual" id="doc-dialogue">
-    <h3>1. NexForge Dialogue System (v1.0 — UE 5.8)</h3>
-    <p><strong>Installation:</strong> Copy <code>NexForgeDialogueSystem</code> to <code>YourProject/Plugins/</code>, enable in <strong>Edit &gt; Plugins</strong>, and enable <strong>Show Plugin Content</strong>.</p>
-    <p><strong>Setup:</strong> Create a <code>NexForgeDialogueAsset</code> Data Asset, place three <code>CineCameraActor</code> cameras assigned to <code>ANexForgeDialogueCameraRig</code> (Wide, Player, NPC), add <code>UNexForgeDialogueComponent</code> to your PlayerController/Actor, assign <code>WBP_NexForge_DialogueWheel</code> and <code>DA_NexForgeDialogueTheme</code>, and call <code>StartDialogue</code>.</p>
-    <p><strong>MetaHuman &amp; Save Hooks:</strong> Bind to <code>OnDialogueLineStarted</code> (SpeakerActor, VoiceAudio, EmotionTag, Duration) for facial animation and use <code>GetAllStoryFlags()</code> / <code>LoadStoryFlags()</code> to persist narrative choices.</p>
-  </div>
+    <article class="plugin-card" id="nexforge-pro-main-menu">
+      <div class="plugin-header">
+        <div>
+          <h2>NexForge Pro Main Menu</h2>
+          <p style="color: var(--text-secondary); font-size: 0.92rem;">AAA Modular Menu, Intro Playlist, 3D Character Select, Loading Screen &amp; Pause System</p>
+        </div>
+        <span class="status-tag">UE 5.8 Ready</span>
+      </div>
 
-  <div class="manual" id="doc-menu">
-    <h3>2. NexForge Dynamic Menu 3D (v1.0 — UE 5.8)</h3>
-    <p><strong>Installation:</strong> Copy <code>NexForgeDynamicMenu</code> to <code>YourProject/Plugins/</code> and enable in <strong>Edit &gt; Plugins</strong>.</p>
-    <p><strong>Camera Rig Setup:</strong> Place four <code>CineCameraActor</code> cameras in your level and assign them in <code>NexForgeMenuCameraRig &gt; Menu Cameras</code> using exact FName keys: <code>Main</code>, <code>Play</code>, <code>SaveLoad</code>, and <code>Options</code>. Set <strong>GameMode Override</strong> to <code>GM_NexForgeMenu</code> in World Settings.</p>
-    <p><strong>Customization &amp; Save Bridge:</strong> Configure logos, titles, and banners in <code>DA_NexForgeMenuTheme</code>. Link <code>WBP_NexForge_SaveLoadMenu</code> under <code>Integrations &gt; Save Load Sub Menu Class</code> (or leave as <code>None</code> for standalone use).</p>
-  </div>
+      <p class="plugin-summary">
+        <strong>NexForge Pro Main Menu</strong> is a complete, modular UI and flow framework powered by C++, <code>CommonUI</code>, and native procedural <code>MetaSounds</code>. Designed for instant customization through Data Assets without touching C++ code.
+      </p>
 
-  <div class="manual" id="doc-save">
-    <h3>3. NexForge Save System (v1.0 — UE 5.8)</h3>
-    <p><strong>Installation:</strong> Copy <code>NexForgeSaveSystem</code> to <code>YourProject/Plugins/</code> and enable in <strong>Edit &gt; Plugins</strong>.</p>
-    <p><strong>Blueprint API (Get NexForgeSaveSubsystem):</strong> Use <code>Save Game Async</code>, <code>Load Game Async</code>, <code>Get All Save Slots</code>, <code>Get Most Recent Save Slot</code>, <code>Has Any Save Game</code>, and <code>Delete Save Slot</code>. Store custom variables inside <code>CurrentSaveData &gt; PlayerData &gt; CustomStoryFlags</code>.</p>
-    <p><strong>Styling:</strong> Customize headers, banners, and colors in <code>DA_NexForgeSaveTheme</code>.</p>
-  </div>
+      <div class="grid-features">
+        <div class="feature-box">
+          <h3>6 Modular CommonUI Pages</h3>
+          <p>Includes Home (Bento Grid), Play, 3D Character Select, Save/Load Slots, Real Hardware Settings, and Dynamic Credits.</p>
+        </div>
+        <div class="feature-box">
+          <h3>Intro Video Playlist</h3>
+          <p>Sequential <code>MediaSource</code> playback with smooth 0.4s black fade transitions and instant skip support.</p>
+        </div>
+        <div class="feature-box">
+          <h3>Automatic Loading Screen</h3>
+          <p>Supports single image, multi-image slideshow, or video playback alongside DataTable-driven rotating tips.</p>
+        </div>
+        <div class="feature-box">
+          <h3>Native MetaSound UI Audio</h3>
+          <p>7 built-in procedural <code>MetaSound Sources</code> (Hover, Click, Tab Switch, Back, Confirm, Error, Save) with zero external <code>.wav</code> dependencies.</p>
+        </div>
+      </div>
 
-  <div class="manual" id="doc-loading">
-    <h3>4. NexForge Loading Screen System (v1.0 — UE 5.8+)</h3>
-    <p><strong>Configuration:</strong> Copy <code>NexForgeLoadingScreen</code> to <code>YourProject/Plugins/</code>, enable it, and configure <strong>Edit &gt; Project Settings &gt; Plugins &gt; NEXFORGE Loading Screen</strong>.</p>
-    <p><strong>Looping Videos Rule:</strong> Place H.264 <code>.mp4</code> files directly inside <code>YourProject/Content/Movies/</code> (do <strong>not</strong> import into Content Browser) and enter the filename without <code>.mp4</code> in your <code>NexForgeLoadingThemeData</code> asset. Always test in <strong>Play (&vellip;) &gt; Standalone Game</strong>.</p>
-  </div>
+      <div class="docs-section">
+        <h3>Official Documentation &amp; Quick Start Guide</h3>
 
-  <div class="manual" id="doc-intro">
-    <h3>5. NexForge Intro Sequence (v1.0 — UE 5.8)</h3>
-    <p><strong>Video Setup:</strong> Place <code>.mp4</code> videos inside <code>YourProject/Content/Movies/</code> and create <strong>File Media Source</strong> assets using relative paths (<code>./Movies/...</code>).</p>
-    <p><strong>Level Setup:</strong> Open <code>L_NexForgeIntro</code>, select <code>NexForgeIntroDirector</code>, populate <code>Intro Clips</code>, set <code>Target Menu Level</code>, and set <strong>Game Default Map</strong> to <code>L_NexForgeIntro</code> in Project Settings.</p>
-  </div>
-</section>
+        <div class="docs-block">
+          <h4>1. Installation &amp; Plugin Activation</h4>
+          <ol>
+            <li>Copy the <code>NexForgeProMainMenu</code> folder into your project's <code>Plugins/</code> directory.</li>
+            <li>Open your project in <strong>Unreal Engine 5.8</strong> and navigate to <strong>Edit &rarr; Plugins</strong>.</li>
+            <li>Enable <strong>NexForge Pro Main Menu</strong> (ensure <strong>Common UI</strong> and <strong>MetaSound</strong> are enabled) and restart the editor.</li>
+            <li>In the <strong>Content Browser</strong>, click <strong>Settings</strong> (top-right) and enable <strong>Show Plugin Content</strong> to access <code>/NexForgeProMainMenu/</code>.</li>
+          </ol>
+        </div>
 
-<section id="support">
-  <h2>Developer Support &amp; Fab Licensing</h2>
-  <p><strong>Technical Support:</strong> For integration help, bug reports, or custom inquiries, email <a href="mailto:nexforge.labs.2027@gmail.com" style="color:#00e5ff;">nexforge.labs.2027@gmail.com</a>.</p>
-  <p><strong>License:</strong> All NexForge Labs plugins on Fab are governed by the official Epic Games Fab End User License Agreement (EULA).</p>
-</section>
+        <div class="docs-block">
+          <h4>2. 60-Second Demo Verification</h4>
+          <ol>
+            <li>Open <code>/NexForgeProMainMenu/Maps/L_MainMenu_Demo</code> and press <strong>Play (Alt + P)</strong>.</li>
+            <li><strong>Intro Sequence (<code>WBP_IntroSequence</code>):</strong> Plays <code>IntroVideosPlaylist</code> with smooth 0.4s fades. Press any key or click to skip.</li>
+            <li><strong>Main Menu (<code>WBP_MainMenu_Master</code>):</strong> Browse all 6 top tabs and test the procedural UI audio cues.</li>
+            <li><strong>3D Character Select:</strong> Preview characters framed on the right 35% of the viewport and click <strong>Confirm</strong>.</li>
+            <li><strong>Loading Screen &amp; Pause:</strong> Click <strong>Reactor Core</strong> or <strong>New Game</strong> to launch the automatic loading screen into <code>L_Gameplay_Demo</code>, then press <strong>P</strong> (or <strong>Escape</strong> in packaged builds) to toggle <code>WBP_PauseMenu</code>.</li>
+          </ol>
+        </div>
 
-<footer>
-  <img src="logo.png" alt="NexForge Labs"><br>
-  &copy; 2026 <strong>NexForge Labs</strong>. All Rights Reserved. Unreal&reg; is a trademark of Epic Games, Inc.<br>
-  Support: <a href="mailto:nexforge.labs.2027@gmail.com">nexforge.labs.2027@gmail.com</a>
-</footer>
+        <div class="docs-block">
+          <h4>3. No-Code DataAsset Customization</h4>
+          <ul>
+            <li><strong>Playable Levels:</strong> Edit <code>DA_Card_Home_Featured</code> and <code>DA_Card_Play_NewGame</code> in <code>/NexForgeProMainMenu/Data/</code> to assign your target maps.</li>
+            <li><strong>Characters:</strong> Duplicate <code>DA_Char_Vanguard</code> and set unique ID, portrait, stats, <code>PreviewSkeletalMesh</code>, and <code>PreviewAnimBlueprint</code>.</li>
+            <li><strong>Loading Screens &amp; Tips:</strong> Configure <code>DA_Load_ReactorCore</code> and edit <code>DT_LoadingTips</code>.</li>
+            <li><strong>UI Sounds &amp; Credits:</strong> Customize <code>DA_MenuSounds</code> (<code>/NexForgeProMainMenu/Audio/</code>) and <code>DA_Credits_Main</code>.</li>
+          </ul>
+        </div>
 
-</body>
-</html>
+        <div class="docs-block">
+          <h4>4. Applying Selected Characters &amp; Level Transitions in Gameplay</h4>
+          <ul>
